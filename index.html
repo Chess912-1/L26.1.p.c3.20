@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundación - Gestión de Donantes</title>
+</head>
+
+<body>
+
+  <section id="body">
+    <h2>Gestión de Donantes para Fundación</h2>
+    <button id="body_btNuevoDonante">Nuevo donante</button>
+    <hr>
+    <table id="body_tbBilletes">
+      <thead>
+        <tr>
+          <th>Información del Donante</th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+    <hr>
+    <div>
+      Total Recaudado en Bolívares: <span id="body_lblTotalRecaudadoBolivares">0</span>
+    </div>
+    <div>
+      Total Recaudado en Dólares: <span id="body_lblTotalRecaudadoDolares">0</span>
+    </div>
+    <hr>
+    <div>
+      El mejor donador es: <span id="body_lblMejorDonador">N/A</span>
+    </div>
+    <hr>
+    <h3>Reporte Final</h3>
+    <div>
+      Cantidad de registros procesados: <span id="body_lblCantidadRegistros">0</span>
+    </div>
+    <div>
+      Último aporte en dólares: <span id="body_lblUltimoAporteDolares">0</span>
+    </div>
+    <div>
+      Nombres con valor superior al último: <span id="body_lblNombresSuperiores">N/A</span>
+    </div>
+    <div style="margin-top: 10px;">
+      Procesos usados: forEach, push, length, acceso [index]
+    </div>
+  </section>
+
+  <section id="donante" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 300px;">
+    <h5 id="donante_lblDonante">Registrar Donante</h5>
+    <div>
+      <label>Nombre:
+        <input type="text" id="donante_inNombre" placeholder="Nombre del donante">
+      </label>
+    </div>
+    <div>
+      <label>Monto en Bolívares:
+        <input type="number" id="donante_inMontoBolivares" placeholder="Ej: 100" step="0.01">
+      </label>
+    </div>
+    <div>
+      <label>Monto en Dólares:
+        <input type="number" id="donante_inMontoDolares" placeholder="Ej: 50" step="0.01">
+      </label>
+    </div>
+    <br>
+    <button id="donante_btCancelar">Cancelar</button>
+    <button id="donante_btAceptar">Aceptar</button>
+  </section>
+
+  <script type="module">
+    import Cl_cFundacion from "./dist/controllers/Cl_cFundacion.js";
+    import Cl_cDonante from "./dist/controllers/Cl_cDonante.js";
+
+    // Importamos SOLO las vistas
+    import Cl_vFundacion from "./dist/views/Cl_vFundacion.js";
+    import Cl_vDonante from "./dist/views/Cl_vDonante.js";
+
+    // 1. Instanciamos las vistas
+    const vistaFundacion = new Cl_vFundacion();
+    const vistaDonante = new Cl_vDonante();
+
+    // 2. Inyectamos las vistas en los controladores
+    const controladorDonante = new Cl_cDonante(vistaDonante);
+    new Cl_cFundacion(vistaFundacion, controladorDonante);
+  </script>
+</body>
+
+</html>
